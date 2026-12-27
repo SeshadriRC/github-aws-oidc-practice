@@ -209,4 +209,15 @@ If you see an assumed-role ARN, GitHub Actions successfully authenticated with A
 
 <img width="1917" height="797" alt="image" src="https://github.com/user-attachments/assets/8f9a3bad-e834-4e06-843b-fefc0511d124" />
 
+- Don't assign policy, just click next
 
+<img width="1913" height="806" alt="image" src="https://github.com/user-attachments/assets/9cc7abb0-7506-42c8-ba18-a63d18e4c871" />
+
+- Name the role
+
+<img width="1917" height="852" alt="image" src="https://github.com/user-attachments/assets/8a66e46f-2ed8-463c-80e8-2c063d18519a" />
+
+<img width="1915" height="478" alt="image" src="https://github.com/user-attachments/assets/02305cc5-b9fb-43b0-b449-848fe40c7321" />
+
+
+<img width="1917" height="720" alt="image" src="https://github.com/user-attachments/assets/ab7ed4a3-6aa0-4908-9153-a384b879cb40" />
