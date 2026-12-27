@@ -286,6 +286,8 @@ If you see an assumed-role ARN, GitHub Actions successfully authenticated with A
 
 <img width="1917" height="606" alt="image" src="https://github.com/user-attachments/assets/b587a9a2-2742-4323-80c5-1b0e4b1c3ab3" />
 
+<img width="1915" height="930" alt="image" src="https://github.com/user-attachments/assets/1de267f6-d12b-48f4-ab35-1168a45914ad" />
+
 ---
 
 ## Troubleshooting: Getting GitHub Owner & Repo IDs (for Immutable OIDC `sub` Claims)
