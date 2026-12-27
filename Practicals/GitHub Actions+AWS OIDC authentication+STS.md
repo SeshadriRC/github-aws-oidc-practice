@@ -3,7 +3,7 @@ Absolutely! Let's do a small, real-world **GitHub Actions → AWS OIDC practical
 We'll use your existing AWS account and GitHub account. The goal is to authenticate GitHub Actions with AWS without creating an IAM User or storing Access Keys and Secret Access Keys.
 
 ## **Practical: GitHub Actions OIDC authentication**
-
+	
 Beginner-friendly lab
 
 **What we'll achieve:**
