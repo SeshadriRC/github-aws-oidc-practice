@@ -2,10 +2,10 @@
 name: AWS OIDC Authentication Test
 
 on:
-  push:
-    branches:
-      - main
-      - testing
+  workflow_dispatch:
+#    branches:
+#      - main
+#      - testing
 
 # Allow GitHub Actions to request an OIDC token.
 permissions:
