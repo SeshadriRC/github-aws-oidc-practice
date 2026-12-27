@@ -183,3 +183,30 @@ Practical success condition
 
 If you see an assumed-role ARN, GitHub Actions successfully authenticated with AWS using OIDC and STS!
 
+---
+# Practicals
+
+<img width="1917" height="595" alt="image" src="https://github.com/user-attachments/assets/f2696ef3-5cf3-4fc1-a76f-383edf5bc602" />
+
+
+<img width="1917" height="775" alt="image" src="https://github.com/user-attachments/assets/2a64fcae-0970-4129-ab23-9d0c23190624" />
+
+- uncheck the Trusted identity propagation - optional
+
+<img width="1917" height="787" alt="image" src="https://github.com/user-attachments/assets/84f63187-62b7-46e6-80ac-91e962600653" />
+
+- created
+  
+<img width="1917" height="767" alt="image" src="https://github.com/user-attachments/assets/ba1f7e84-f327-4513-afbd-7a90bdc7ccbc" />
+
+<img width="1917" height="777" alt="image" src="https://github.com/user-attachments/assets/896dd8e3-031e-4230-b738-65d5f6a84720" />
+
+**Step 3: Create an IAM Role**
+
+<img width="1917" height="862" alt="image" src="https://github.com/user-attachments/assets/c021c904-b283-4ab2-b319-f9c1762ec3f7" />
+
+- Only mentioned username as organization name remaining all optional, so leave it
+
+<img width="1917" height="797" alt="image" src="https://github.com/user-attachments/assets/8f9a3bad-e834-4e06-843b-fefc0511d124" />
+
+
