@@ -221,3 +221,31 @@ If you see an assumed-role ARN, GitHub Actions successfully authenticated with A
 
 
 <img width="1917" height="720" alt="image" src="https://github.com/user-attachments/assets/ab7ed4a3-6aa0-4908-9153-a384b879cb40" />
+
+- Edit its Trust relationships.
+
+```yml
+{
+	"Version": "2012-10-17",
+	"Statement": [
+		{
+			"Effect": "Allow",
+			"Principal": {
+				"Federated": "arn:aws:iam::466567470934:oidc-provider/token.actions.githubusercontent.com"
+			},
+			"Action": "sts:AssumeRoleWithWebIdentity",
+			"Condition": {
+				"StringEquals": {
+					"token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
+					"token.actions.githubusercontent.com:sub": "repo:SeshadriRC/github-aws-oidc-practice:ref:refs/heads/main"
+				}
+			}
+		}
+	]
+}
+```
+
+<img width="1917" height="606" alt="image" src="https://github.com/user-attachments/assets/b587a9a2-2742-4323-80c5-1b0e4b1c3ab3" />
+
+
+Step 4: Create a GitHub Actions workflow
