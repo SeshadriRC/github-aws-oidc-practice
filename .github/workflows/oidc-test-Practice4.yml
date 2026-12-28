@@ -1,0 +1,51 @@
+
+name: Practical 4 - Create EC2 using Terraform
+
+on:
+  - workflow_dispatch
+
+# Allow GitHub Actions to request an OIDC token
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # Step 1: Checkout repository
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      # Step 2: Install Terraform
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      # Step 3: Authenticate with AWS using OIDC
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::466567470934:role/GitHub-OIDC-Practice-Role
+          aws-region: ap-south-1
+
+      # Step 4: Initialize Terraform
+      - name: Terraform Init
+        working-directory: terraform
+        run: terraform init
+
+      # Step 5: Validate Terraform configuration
+      - name: Terraform Validate
+        working-directory: terraform
+        run: terraform validate
+
+      # Step 6: Generate Terraform plan
+      - name: Terraform Plan
+        working-directory: terraform
+        run: terraform plan
+
+      # Step 7: Create EC2 instance
+      - name: Terraform Apply
+        working-directory: terraform
+        run: terraform apply -auto-approve

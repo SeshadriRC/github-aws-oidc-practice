@@ -1,11 +1,39 @@
-# Get the identity of the currently authenticated AWS user or role
-data "aws_caller_identity" "current" {}
+# Get the latest Ubuntu 24.04 AMI from Canonical
+data "aws_ami" "ubuntu" {
+  most_recent = true
+  owners      = ["099720109477"]
 
-# Display AWS account details
-output "aws_account_id" {
-  value = data.aws_caller_identity.current.account_id
+  filter {
+    name   = "name"
+    values = ["ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-*"]
+  }
+
+  filter {
+    name   = "architecture"
+    values = ["x86_64"]
+  }
+
+  filter {
+    name   = "virtualization-type"
+    values = ["hvm"]
+  }
 }
 
-output "aws_arn" {
-  value = data.aws_caller_identity.current.arn
+# Create one EC2 instance
+resource "aws_instance" "web_server" {
+  ami           = data.aws_ami.ubuntu.id
+  instance_type = "t3.micro"
+
+  tags = {
+    Name = "GitHub-Actions-Terraform-EC2"
+  }
+}
+
+# Display EC2 instance details
+output "ec2_instance_id" {
+  value = aws_instance.web_server.id
+}
+
+output "ec2_public_ip" {
+  value = aws_instance.web_server.public_ip
 }
