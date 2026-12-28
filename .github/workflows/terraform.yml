@@ -1,0 +1,49 @@
+name: Practical 3 - Terraform with AWS OIDC
+
+on:
+  - workflow_dispatch
+
+# Allow GitHub Actions to request an OIDC token
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # Step 1: Checkout repository
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      # Step 2: Install Terraform
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      # Step 3: Authenticate with AWS using OIDC
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::466567470934:role/GitHub-OIDC-Practice-Role
+          aws-region: ap-south-1
+
+      # Step 4: Verify AWS identity
+      - name: Verify AWS Identity
+        run: aws sts get-caller-identity
+
+      # Step 5: Initialize Terraform
+      - name: Terraform Init
+        working-directory: terraform
+        run: terraform init
+
+      # Step 6: Validate Terraform configuration
+      - name: Terraform Validate
+        working-directory: terraform
+        run: terraform validate
+
+      # Step 7: Generate Terraform plan
+      - name: Terraform Plan
+        working-directory: terraform
+        run: terraform plan

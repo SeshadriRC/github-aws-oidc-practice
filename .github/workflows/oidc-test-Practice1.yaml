@@ -9,7 +9,9 @@ on:
 
 # Allow GitHub Actions to request an OIDC token.
 permissions:
+  # Allows GitHub Actions to request an OIDC token from GitHub.
   id-token: write
+  # Read and download repository files
   contents: read
 
 jobs:
